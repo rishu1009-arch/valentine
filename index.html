@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Sanjana ❤️ Meri Valentine Banogi?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 440px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e11d48;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 130px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background: #e11d48;
+      color: white;
+      left: 50%;
+      transform: translateX(-110%);
+    }
+
+    #no {
+      background: #d1d5db;
+      color: black;
+      left: 50%;
+      transform: translateX(10%);
+    }
+
+    #yes:hover {
+      background: #be123c;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Sanjana ❤️</h1>
+    <p>
+      Kuch kahaniyaan likhi nahi jaati,<br>
+      bas ho jaati hain…<br><br>
+
+      Tum meri zindagi ka woh hissa ho,<br>
+      jiske bina sab adhoora lagta hai.<br><br>
+
+      <b>Kya tum meri Valentine banogi?</b> 🌹
+    </p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">Haan 💖</button>
+      <button id="no">Nahi 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function bhagoButton() {
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+      const x = Math.random() * (rect.width - 100);
+      const y = Math.random() * (rect.height - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", bhagoButton);
+    noBtn.addEventListener("touchstart", bhagoButton);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background:linear-gradient(135deg,#ff758c,#ff7eb3);
+          font-family:'Segoe UI',sans-serif;
+          text-align:center;
+          padding:20px;">
+          <div>
+            <h1 style="color:#be123c;font-size:32px;">
+              Sanjana ne Haan keh diya 💖
+            </h1>
+            <p style="font-size:20px;line-height:1.6;">
+              Tum se hi din hota hai,<br>
+              tum se hi raat hoti hai… 🌙<br><br>
+
+              Aaj se tum officially meri Valentine ho 💕<br><br>
+
+              <i>— Tumhara Rishu</i>
+            </p>
+          </div>
+        </div>
+      `;
+
+      setInterval(createHeart, 400);
+    }
+  </script>
+
+</body>
+</html>
